@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a33">
+  <meta name="description" content="A little birthday magic for Sourya.">
+  <title>Happy Birthday, Sourya!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --ink: #fffaff; --muted: rgba(255,250,255,.82); }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      min-height: 100vh; min-height: 100svh; overflow-x: hidden; position: relative; isolation: isolate;
+      display: grid; place-items: center; padding: 32px 18px;
+      color: var(--ink); font-family: 'DM Sans', sans-serif;
+      background: radial-gradient(ellipse at 15% 12%, rgba(255,190,55,.28), transparent 34%),
+                  radial-gradient(ellipse at 88% 83%, rgba(190,35,53,.42), transparent 40%),
+                  linear-gradient(135deg, #101a33 0%, #172a4c 52%, #351d31 100%);
+    }
+    body::before, body::after { content: ''; position: fixed; z-index: -1; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+    body::before { width: 260px; height: 260px; top: -90px; right: 7%; background: rgba(238,65,56,.13); }
+    body::after { width: 190px; height: 190px; bottom: -80px; left: 5%; background: rgba(255,196,62,.15); }
+    .sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .sparkle { position: absolute; color: rgba(255,255,255,.68); animation: twinkle 3s ease-in-out infinite; }
+    .sparkle:nth-child(1) { top: 14%; left: 14%; font-size: 18px; }
+    .sparkle:nth-child(2) { top: 24%; right: 13%; font-size: 13px; animation-delay: 1.1s; }
+    .sparkle:nth-child(3) { bottom: 17%; right: 22%; font-size: 19px; animation-delay: .6s; }
+    .sparkle:nth-child(4) { bottom: 27%; left: 11%; font-size: 12px; animation-delay: 1.7s; }
+    .card {
+      width: min(100%, 690px); position: relative; padding: clamp(34px, 7vw, 66px) clamp(24px, 7vw, 68px);
+      text-align: center; border: 1px solid rgba(255,255,255,.32); border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255,255,255,.20), rgba(255,255,255,.09));
+      box-shadow: 0 26px 80px rgba(45,16,91,.25), inset 0 1px 0 rgba(255,255,255,.28);
+      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+      animation: card-in .95s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .eyebrow { margin: 0 0 16px; color: rgba(255,255,255,.83); font-size: .76rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+    h1 { margin: 0 auto 22px; max-width: 590px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.7rem, 8.5vw, 5.1rem); line-height: 1.08; font-weight: 700; letter-spacing: -.045em; text-wrap: balance; animation: glow 2.8s ease-in-out infinite; }
+    .message { max-width: 490px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2.6vw, 1.12rem); line-height: 1.8; }
+    .divider { width: 50px; height: 1px; margin: 27px auto 25px; background: rgba(255,255,255,.55); }
+    .wish-button {
+      margin-top: 30px; padding: 14px 25px; min-height: 52px; border: 0; border-radius: 999px;
+      color: #17213b; background: #ffe08a; font: 700 1rem 'DM Sans', sans-serif; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(58,24,90,.2); transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .wish-button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(58,24,90,.3); background: #fff0bd; }
+    .wish-button:active { transform: translateY(0) scale(.98); }
+    .wish-button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .signoff { margin: 20px 0 0; color: rgba(255,255,255,.7); font-size: .86rem; }
+    .float-emoji { position: fixed; bottom: -50px; left: var(--x); z-index: 0; pointer-events: none; font-size: var(--size); opacity: 0; animation: float-up var(--duration) linear forwards; filter: drop-shadow(0 4px 8px rgba(75,28,111,.18)); }
+    .confetti { position: fixed; top: -18px; left: var(--x); z-index: 5; width: var(--size); height: calc(var(--size) * 1.25); border-radius: var(--round); background: var(--color); pointer-events: none; animation: confetti-fall var(--duration) cubic-bezier(.16,.6,.3,1) forwards; }
+    @keyframes card-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes glow { 0%,100% { text-shadow: 0 0 12px rgba(255,255,255,.2), 0 0 28px rgba(255,197,239,.26); } 50% { text-shadow: 0 0 18px rgba(255,255,255,.65), 0 0 45px rgba(255,177,235,.72), 0 0 72px rgba(255,209,246,.28); } }
+    @keyframes float-up { 0% { opacity: 0; transform: translate3d(0,0,0) rotate(-12deg) scale(.72); } 12% { opacity: .88; } 84% { opacity: .72; } 100% { opacity: 0; transform: translate3d(var(--drift),-115vh,0) rotate(28deg) scale(1.08); } }
+    @keyframes confetti-fall { 0% { opacity: 1; transform: translate3d(0,0,0) rotate(0); } 100% { opacity: .9; transform: translate3d(var(--drift),110vh,0) rotate(var(--spin)); } }
+    @keyframes twinkle { 0%,100% { opacity: .38; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.18); } }
+    @media (max-width: 480px) { body { padding: 20px 15px; } .card { border-radius: 24px; } .eyebrow { font-size: .68rem; letter-spacing: .18em; } .divider { margin: 22px auto; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><span class="sparkle">✦</span><span class="sparkle">✧</span><span class="sparkle">✦</span><span class="sparkle">✧</span></div>
+  <main class="card">
+    <p class="eyebrow">Today is all about you</p>
+    <h1>Happy Birthday<br>Sourya!</h1>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="message">May your day be filled with the people who make you smile, the little things that make life lovely, and all the joy you bring to everyone around you. Here’s to a bright year ahead and a wish that comes true.</p>
+    <button class="wish-button" id="wishButton" type="button">Make a Wish <span aria-hidden="true">✨</span></button>
+    <p class="signoff">You deserve all the magic today and always.</p>
+  </main>
+  <script>
+    (() => {
+      const emojis = ['🎂', '🎈', '🎁', '⭐', '💖'];
+      const colors = ['#ff5c8a', '#ffd166', '#7bdff2', '#cdb4ff', '#ffffff', '#9bf6a4', '#ff9f1c'];
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function floatEmoji() {
+        const item = document.createElement('span');
+        item.className = 'float-emoji';
+        item.setAttribute('aria-hidden', 'true');
+        item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        item.style.setProperty('--x', `${Math.random() * 100}vw`);
+        item.style.setProperty('--size', `${20 + Math.random() * 19}px`);
+        item.style.setProperty('--duration', `${7 + Math.random() * 6}s`);
+        item.style.setProperty('--drift', `${Math.round(Math.random() * 100 - 50)}px`);
+        document.body.append(item);
+        item.addEventListener('animationend', () => item.remove(), { once: true });
+      }
+      if (!reducedMotion) {
+        for (let i = 0; i < 9; i++) setTimeout(floatEmoji, i * 420);
+        setInterval(floatEmoji, 850);
+      }
+      document.getElementById('wishButton').addEventListener('click', () => {
+        const count = reducedMotion ? 0 : 150;
+        for (let i = 0; i < count; i++) {
+          const bit = document.createElement('span');
+          bit.className = 'confetti';
+          bit.setAttribute('aria-hidden', 'true');
+          const size = 6 + Math.random() * 8;
+          bit.style.setProperty('--x', `${Math.random() * 100}vw`);
+          bit.style.setProperty('--size', `${size}px`);
+          bit.style.setProperty('--round', Math.random() > .5 ? '50%' : '2px');
+          bit.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+          bit.style.setProperty('--duration', `${2.4 + Math.random() * 2.4}s`);
+          bit.style.setProperty('--drift', `${Math.round(Math.random() * 280 - 140)}px`);
+          bit.style.setProperty('--spin', `${Math.round(Math.random() * 1200 - 600)}deg`);
+          document.body.append(bit);
+          bit.addEventListener('animationend', () => bit.remove(), { once: true });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
